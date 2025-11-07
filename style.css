@@ -1,0 +1,617 @@
+
+/* ============================================ */
+/* PASO 1: RESET Y ESTILOS BÁSICOS */
+/* ============================================ */
+
+* {                               
+    margin: 0;            /*  elimine espacio exterior*/
+    padding: 0;           /*  elimine espacio interior*/
+    box-sizing: border-box;   /* tamaño de los elementos sea predecible*/
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #3b3737;
+    background-color: #f5f5f5;
+}
+
+/* ============================================ */
+/* PASO 2: HEADER (CABECERA) */
+/* ============================================ */
+
+header {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+header .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    flex-wrap: wrap;
+}
+
+header div {
+    text-align: center;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+header h1 {
+    font-size: 2em;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: white;
+}
+
+/* ============================================ */
+/* BOTÓN INGRESAR EN HEADER */
+/* ============================================ */
+
+.btn-ingresar {
+    background-color: #d4844a;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+}
+
+.btn-ingresar:hover {
+    background-color: #b8703d;
+    border-color: white;
+    transform: translateY(-1px);
+}
+
+/* ============================================ */
+/* PASO 3: NAVEGACIÓN */
+/* ============================================ */
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 0 20px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+nav li {
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85em;
+    padding: 8px 15px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* ============================================ */
+/* PASO 4: MAIN CONTENT */
+/* ============================================ */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================ */
+/* PASO 5: SECCIÓN HERO */
+/* ============================================ */
+
+main section:first-child {
+    background-image: linear-gradient(rgba(31, 22, 19, 0.7), rgba(44, 24, 16, 0.7)), 
+                      url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    border-radius: 15px;
+    margin: 30px 0;
+    position: relative;
+}
+
+main section:first-child div {
+    max-width: 600px;
+    padding: 40px;
+    z-index: 2;
+}
+
+main section:first-child h2 {
+    font-size: 3.5em;
+    margin: 5px 0;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+main section:first-child p {
+    font-size: 1.2em;
+    margin: 15px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+main section:first-child a {
+    display: inline-block;
+    background-color: #d4844a;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    border-radius: 5px;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+}
+
+main section:first-child a:hover {
+    background-color: #b8703d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: white;
+}
+
+
+/* PASO 6: SECCIONES GENERALES */
+
+
+section {
+    margin: 40px 0;
+    padding: 30px;
+    background-color: rgb(199, 193, 193);
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5em;
+    color: #7e543f;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+section h3 {
+    color: #d4844a;
+    font-size: 1.4em;
+    margin: 15px 0 10px 0;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+section p {
+    color: #331313;
+    font-size: 1em;
+    margin-bottom: 15px;
+    text-align: justify;
+    line-height: 1.9;
+}
+
+/* ============================================ */
+/* PASO 7: SECCIÓN PRODUCTOS - ACTUALIZADO */
+/* ============================================ */
+
+.producto-list{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 150px;
+
+    li {
+        height: 100px;
+        width: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            height: 100%;
+            width: 100%;
+        }
+
+        h3 {
+            font-size: 10px;
+            color: #1a1a1a;
+
+        }
+    }
+}
+
+
+/* Contenedor principal de productos */
+section:nth-child(2) > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* SOLO los primeros 5 productos (excluyendo las tarjetas) */
+section:nth-child(2) > div > article:not(.tarjeta) {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    flex: 0 1 180px;
+}
+
+section:nth-child(2) > div > article:not(.tarjeta):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Imágenes de productos */
+section:nth-child(2) > div > article:not(.tarjeta) img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Títulos de productos */
+section:nth-child(2) > div > article:not(.tarjeta) h3 {
+    font-size: 1em;
+    margin: 0;
+    color: #2c1810;
+}
+
+/* ============================================ */
+/* PASO 8: TARJETAS CON TUS CLASES */
+/* ============================================ */
+
+/* Tarjetas generales */
+.tarjeta {
+    position: relative;
+    height: 250px;
+    flex: 0 1 400px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    align-items: flex-end;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+/* Tarjeta Barista */
+.tarjeta.barista {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), 
+                      url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+}
+
+/* Tarjeta Platos */
+.tarjeta.platos {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), 
+                      url('https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+}
+
+/* Contenido de las tarjetas */
+.tarjeta div {
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    width: 100%;
+}
+
+/* Párrafos en tarjetas */
+.tarjeta div p {
+    color: white;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+/* Títulos en tarjetas */
+.tarjeta div h3 {
+    color: white !important;
+    font-size: 1.5em;
+    margin: 8px 0 12px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Botones en tarjetas */
+.tarjeta div a {
+    background-color: #d4844a;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    font-size: 0.9em;
+}
+
+.tarjeta div a:hover {
+    background-color: #b8703d;
+    transform: translateY(-1px);
+}
+
+/* ============================================ */
+/* PASO 9: SECCIÓN CAFÉ CON TUS CLASES */
+/* ============================================ */
+
+/* Sección principal */
+.cafe-section {
+    background-color: #dad8d8;
+    margin: 40px 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Subtítulo "NUESTRO CAFÉ" */
+.nuestro-cafe {
+    text-align: center;
+    color: #d4844a;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* Línea decorativa */
+.nuestro-cafe::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #d4844a;
+    margin: 10px auto;
+}
+
+/* Título principal */
+.cafe-section h2 {
+    text-align: center;
+    font-size: 2.5em;
+    color: #2c1810;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* CONTENEDOR PRINCIPAL DE 3 COLUMNAS */
+.columnas-container {
+    display: grid;
+    grid-template-columns: 1fr 300px 1fr;
+    gap: 30px;
+    align-items: start;
+    margin-top: 30px;
+}
+
+/* Columnas izquierda y derecha */
+.columna.izq,
+.columna.derec {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cada artículo en las columnas */
+.columna.izq article,
+.columna.derec article {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.columna.izq article:hover,
+.columna.derec article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Títulos de cafés */
+.columna.izq article h3,
+.columna.derec article h3 {
+    color: #d4844a;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Imagen central */
+.columnas-container .imagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.columnas-container .imagen img {
+    max-width: 100%;
+    width: 300px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* ============================================ */
+/* SECCIÓN LOCALES */
+/* ============================================ */
+
+section:nth-child(4) {
+    background: linear-gradient(135deg, #2c1810, #3d2417);
+    color: white;
+    text-align: center;
+}
+
+section:nth-child(4) h2 {
+    color: white;
+    font-size: 2.2em;
+}
+
+section:nth-child(4) span {
+    color: #d4844a;
+    font-weight: bold;
+}
+
+section:nth-child(4) p {
+    color: #ccc;
+    font-size: 1.1em;
+    margin: 20px 0 30px 0;
+}
+
+section:nth-child(4) a {
+    background-color: #d4844a;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+section:nth-child(4) a:hover {
+    background-color: #b8703d;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+
+
+
+/* Footer base */
+footer {
+  background: #1f1a14;          /* fondo oscuro similar a la referencia */
+  color: #f2f0ea;                 /* texto claro */
+  padding: 40px 20px;
+  margin-top: 40px;
+}
+
+footer h3 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+footer form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* dos columnas para nombres y email */
+  gap: 12px 16px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+footer form h4 {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  margin: 8px 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+footer label {
+  display: block;
+  font-size: 0.9rem;
+  color: #e6e0d8;
+  margin-bottom: 6px;
+}
+
+footer input[type="text"],
+footer input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #2a241e;
+  color: #fff;
+}
+
+footer button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #d4a373;  /* color destacado para el botón */
+  color: #1a1a1a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+footer .socials,
+footer .copyright {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  color: #f2f0ea;
+}
+
+footer .socials a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+footer .socials a:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+footer .copyright {
+  justify-content: flex-start;
+  font-size: 0.9rem;
+  color: #cfc6bd;
+  margin-top: 16px;
+  grid-column: 1 / -1;
+}

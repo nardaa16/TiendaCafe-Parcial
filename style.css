@@ -163,7 +163,10 @@ main section:first-child h2 {
 main section:first-child p {
     font-size: 1.2em;
     margin: 15px 0;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
+    text-align: center;
 }
 
 main section:first-child a {
@@ -189,6 +192,30 @@ main section:first-child a:hover {
     border-color: white;
 }
 
+
+/* Botón hero reutilizable (igual que el estilo de ENCONTRANOS) */
+.button-hero {
+    display: inline-block;
+    background-color: #d4844a;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    border-radius: 5px;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+}
+
+.button-hero:hover {
+    background-color: #b8703d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: white;
+}
 
 /* PASO 6: SECCIONES GENERALES */
 
@@ -461,6 +488,15 @@ section:nth-child(2) > div > article:not(.tarjeta) h3 {
     font-weight: bold;
 }
 
+/* Centrar subtítulos de las últimas 3 imágenes (columna derecha) */
+.columna.derec article h3 {
+    text-align: center;
+}
+
+.columna.derec article p {
+    text-align: center;
+}
+
 /* Imagen central */
 .columnas-container .imagen {
     display: flex;
@@ -500,6 +536,7 @@ section:nth-child(4) p {
     color: #ccc;
     font-size: 1.1em;
     margin: 20px 0 30px 0;
+    text-align: center;
 }
 
 section:nth-child(4) a {

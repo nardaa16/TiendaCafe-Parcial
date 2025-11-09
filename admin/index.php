@@ -166,7 +166,7 @@ $resultado = $conn->query($sql);
         <p class="subtitle">Gestión de Suscripciones - Tienda de Café</p>
 
         <div class="header-actions">
-            <a href="../index.html" class="btn btn-home">← Volver al Inicio</a>
+            <a href="../index.php" class="btn btn-home">← Volver al Inicio</a>
             <a href="crear.php" class="btn btn-primary">+ Nueva Suscripción</a>
         </div>
 

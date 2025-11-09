@@ -1,6 +1,6 @@
 # 🍵 Tienda de Café - Proyecto Web
 
-Sitio web de una tienda de café con sistema de gestión de suscripciones (CRUD completo) desarrollado con PHP, MySQL y JavaScript.
+Desarrollé este sitio web de una tienda de café con un sistema de gestión de suscripciones (CRUD completo) usando PHP, MySQL y JavaScript.
 
 ---
 
@@ -11,7 +11,6 @@ Sitio web de una tienda de café con sistema de gestión de suscripciones (CRUD 
 - ✅ Uso de XAMPP (Apache + MySQL)
 - ✅ Ejercicio 1: Seleccionar elemento con JavaScript y modificarlo
 - ✅ Ejercicio 2: Botón que cambia contenido y color
-- ✅ Todas las páginas de desarrollo propio (sin enlaces externos)
 
 ---
 
@@ -19,36 +18,36 @@ Sitio web de una tienda de café con sistema de gestión de suscripciones (CRUD 
 
 ### **1. Instalar XAMPP**
 
-1. Descarga XAMPP desde: https://www.apachefriends.org/
-2. Instala XAMPP en tu computadora
-3. Abre el **XAMPP Control Panel**
+1. Descargo XAMPP desde: https://www.apachefriends.org/
+2. Lo instalo en mi computadora.
+3. Abro el **XAMPP Control Panel**.
 
 ---
 
-### **2. Configurar el Proyecto**
+### 2. Configurar el Proyecto
 
-1. Copia la carpeta completa `TiendaCafe_ProgWeb` 
-2. Pégala en: `C:\xampp\htdocs\`
-3. La ruta final debe ser: `C:\xampp\htdocs\TiendaCafe_ProgWeb\`
-
----
-
-### **3. Iniciar los Servicios**
-
-1. Abre **XAMPP Control Panel**
-2. Haz clic en **Start** para:
-   - ✅ Apache
-   - ✅ MySQL
-3. Espera a que ambos se pongan en **verde**
+1. Copio la carpeta completa `TiendaCafe_ProgWeb`.
+2. La pego en: `C:\xampp\htdocs\`.
+3. Verifico que la ruta final sea: `C:\xampp\htdocs\TiendaCafe_ProgWeb\`.
 
 ---
 
-### **4. Crear la Base de Datos**
+### 3. Iniciar los Servicios
 
-1. Abre tu navegador
-2. Ve a: `http://localhost/phpmyadmin`
-3. Haz clic en la pestaña **"SQL"**
-4. Copia y pega el siguiente código SQL:
+1. Abro **XAMPP Control Panel**.
+2. Inicio con **Start**:
+   - Apache
+   - MySQL
+3. Espero a que ambos queden en **verde**.
+
+---
+
+### 4. Crear la Base de Datos
+
+1. Abro el navegador.
+2. Voy a: `http://localhost/phpmyadmin`.
+3. Hago clic en la pestaña **"SQL"**.
+4. Copio y pego el siguiente código SQL:
 ```sql
 CREATE DATABASE IF NOT EXISTS tienda_cafe;
 USE tienda_cafe;
@@ -68,61 +67,70 @@ INSERT INTO suscripciones (nombre, email) VALUES
 ('Carlos López', 'carlos.lopez@email.com');
 ```
 
-5. Haz clic en **"Continuar"**
-6. Verifica que se creó la base de datos **"tienda_cafe"** en el menú izquierdo
+5. Hago clic en **"Continuar"**.
+6. Verifico que se creó la base de datos **"tienda_cafe"** en el menú izquierdo.
 
 ---
 
-5. Acceder al Sitio Web
+### 5. Acceder al Sitio Web
 
-Abre tu navegador y visita:
+Abro el navegador y visito:
 
 - Página Principal: `http://localhost/TiendaCafe_ProgWeb/index.php`
-- Panel de Administración (CRUD):`http://localhost/TiendaCafe_ProgWeb/admin/index.php`
+- Panel de Administración (CRUD): `http://localhost/TiendaCafe_ProgWeb/admin/index.php`
 
 ---
 
-📁 Estructura del Proyecto
+### 6. Flujo de Uso / Redirecciones
+
+- Configuré el formulario del footer para que, al suscribirse con éxito, redirija automáticamente a `admin/index.php?exito=1`.
+- Si el email ya existe, el sitio vuelve a `index.php?error=email_existente`.
+- Si faltan datos: `index.php?error=campos_vacios`.
+- Si ocurre un error de BD: `index.php?error=bd`.
+
+---
+
+ Estructura del Proyecto
 ```
 TiendaCafe_ProgWeb/
-├── admin/                          # Panel de administración (CRUD)
-│   ├── index.php                   # Listar suscripciones
-│   ├── crear.php                   # Crear nueva suscripción
-│   ├── editar.php                  # Editar suscripción existente
-│   └── eliminar.php                # Eliminar suscripción
+├── admin/
+│   ├── crear.php
+│   ├── editar.php
+│   ├── eliminar.php
+│   └── index.php
 ├── config/
-│   └── conexion.php                # Configuración de conexión a BD
+│   └── conexion.php
 ├── js/
-│   └── ejercicios.js               # Ejercicios de JavaScript
-├── index.php                       # Página principal
-├── style.css                       # Estilos CSS
-├── procesar_suscripcion.php        # Procesa el formulario de suscripción
-└── README.md                       # Este archivo
+│   └── ejercicio.js
+├── index.php
+├── procesar_suscripcion.php
+├── style.css
+└── README.md
 ```
 
 
 
-🎯 Funcionalidades
+ Funcionalidades
 
 CRUD de Suscripciones
-- ✅ Crear: Agregar nuevas suscripciones desde el panel admin
-- ✅ Leer: Ver lista completa de suscripciones
-- ✅ Actualizar: Editar nombre, email y estado de suscripciones
-- ✅ Eliminar: Borrar suscripciones (con confirmación)
+- Implementé la creación de nuevas suscripciones desde el panel admin
+- Implementé la lectura/listado con orden por fecha
+- Implementé la edición de nombre, email y estado
+- Implementé el borrado con confirmación
 
  Formulario de Suscripción
-- Formulario funcional en el footer de la página principal
-- Validación de datos
+- El formulario está en el footer de la página principal
+- Validación básica lado servidor
 - Inserción en la base de datos
 - Prevención de emails duplicados
 
-Ejercicios JavaScript
-- El título del header se modifica automáticamente al cargar la página
--  Botón interactivo que cambia el contenido y colores de la sección hero
+ Ejercicios JavaScript
+- Modifico el título del header automáticamente al cargar la página
+- Agregué un botón que cambia el contenido y colores de la sección hero
 
 ---
 
- 🔧 Configuración de la Base de Datos
+ Configuración de la Base de Datos
 
 `config/conexion.php`
 ```php
@@ -133,20 +141,27 @@ define('DB_NAME', 'tienda_cafe');    // Nombre de la BD
 ```
 
 
- 📝 Notas Importantes
+ Notas Importantes
 
-- Asegúrate de que Apache y MySQL estén **ejecutándose** en XAMPP
-- La base de datos debe estar creada **antes** de usar el sitio
-- Todos los archivos PHP deben estar en `htdocs` para funcionar
-- No es necesario instalar librerías adicionales
+- Siempre inicio Apache y MySQL en XAMPP antes de trabajar.
+- Creo la base de datos primero y luego pruebo el sitio.
+- Mantengo todos los archivos PHP dentro de `htdocs` para que Apache los sirva.
+- No utilicé librerías externas adicionales para este proyecto.
+
+---
+
+ Solución de Problemas
+
+- Si veo un 404 a `index.html`, reviso y corrijo para usar `index.php` en enlaces y redirecciones.
+- Si hay error de conexión MySQL, reviso `config/conexion.php` y que MySQL esté en ejecución en XAMPP.
+- Si al enviar el formulario no pasa nada, verifico la tabla `suscripciones` y que el `action` sea `procesar_suscripcion.php`.
+- Si los cambios de JS no se reflejan, hago Ctrl+F5 y confirmo la ruta `js/ejercicio.js`.
 
 
+ Desarrollo
 
- 🎓 Desarrollo
-
-Materia: Programación Web  
-Proyecto: Tienda de Café con CRUD  
-Tecnologías:HTML, CSS, JavaScript, PHP, MySQL  
+Proyecto realizado para la cátedra de Programación Web.  
+Tecnologías: HTML, CSS, JavaScript, PHP, MySQL  
 
 
  📧 Contacto

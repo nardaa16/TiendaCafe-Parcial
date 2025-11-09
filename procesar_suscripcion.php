@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     // Valida que no estén vacíos
     if (empty($nombre) || empty($email)) {
-        header('Location: index.html?error=campos_vacios');
+        header('Location: index.php?error=campos_vacios');
         exit;
     }
     
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($resultado_check->num_rows > 0) {
         $stmt_check->close();
         $conn->close();
-        header('Location: index.html?error=email_existente');
+        header('Location: index.php?error=email_existente');
         exit;
     }
     
@@ -34,16 +34,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($stmt->execute()) {
         $stmt->close();
         $conn->close();
-        header('Location: index.html?exito=1');
+        header('Location: admin/index.php?exito=1');
         exit;
     } else {
         $stmt->close();
         $conn->close();
-        header('Location: index.html?error=bd');
+        header('Location: index.php?error=bd');
         exit;
     }
 } else {
-    header('Location: index.html');
+    header('Location: index.php');
     exit;
 }
 ?>

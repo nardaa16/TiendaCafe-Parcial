@@ -24,35 +24,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const heroSection = document.querySelector('main section:first-child');
     
     if (heroSection) {
-        // Creamos el botón
+        // Creamos el botón y le aplicamos el mismo estilo que "ENCONTRANOS"
         const botonCambiar = document.createElement('button');
-        botonCambiar.textContent = '🎨 Cambiar Estilo';
-        botonCambiar.style.cssText = `
-            background-color: #fff;
-            color: #2c1810;
-            padding: 12px 25px;
-            border: 3px solid #d4844a;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1em;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-        `;
-        
-        // Efecto hover
-        botonCambiar.addEventListener('mouseenter', function() {
-            this.style.backgroundColor = '#d4844a';
-            this.style.color = 'white';
-            this.style.transform = 'scale(1.05)';
-        });
-        
-        botonCambiar.addEventListener('mouseleave', function() {
-            this.style.backgroundColor = '#fff';
-            this.style.color = '#2c1810';
-            this.style.transform = 'scale(1)';
-        });
+        botonCambiar.textContent = 'Cambiar estilo';
+        botonCambiar.className = 'button-hero';
         
         // Seleccionamos el div dentro del hero
         const heroDiv = heroSection.querySelector('div');
@@ -87,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Cambiar fondo del hero
                 heroSection.style.backgroundColor = 'rgba(76, 175, 80, 0.3)';
                 
-                botonCambiar.textContent = '🔄 Restaurar Original';
+                botonCambiar.textContent = 'Restaurar original';
                 
                 console.log('✅ Ejercicio 2: Contenido y colores cambiados');
             } else {
@@ -106,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 heroSection.style.backgroundColor = '';
                 
-                botonCambiar.textContent = '🎨 Cambiar Estilo';
+                botonCambiar.textContent = 'Cambiar estilo';
                 
                 console.log('✅ Ejercicio 2: Restaurado al original');
             }

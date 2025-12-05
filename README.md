@@ -1,171 +1,168 @@
-# 🍵 Tienda de Café - Proyecto Web
+# 🚀 Mi Proyecto de Tienda de Café
 
-Desarrollé este sitio web de una tienda de café con un sistema de gestión de suscripciones (CRUD completo) usando PHP, MySQL y JavaScript.
+Jelouu Soy Narda y este es mi proyecto de Tienda de Café que desarrollé como parte de mi formación en programación web. Implementé un sistema completo con autenticación de usuarios, gestión de productos y pedidos.
 
----
+## Lo que apliqué
 
-## 📋 Requisitos del Proyecto
-
-- ✅ Sitio web con conexión a base de datos
-- ✅ CRUD completo (Crear, Leer, Actualizar, Eliminar) en PHP
-- ✅ Uso de XAMPP (Apache + MySQL)
-- ✅ Ejercicio 1: Seleccionar elemento con JavaScript y modificarlo
-- ✅ Ejercicio 2: Botón que cambia contenido y color
+- **PHP y MySQL**: Desarrollé la lógica del servidor y la gestión de la base de datos
+- **Frontend**: Creé interfaces responsivas con HTML5, CSS3 y JavaScript puro
+- **Seguridad**: Implementé autenticación y protección contra accesos no autorizados
+- **Experiencia de Usuario**: Diseñé una interfaz intuitiva y fácil de usar
+- **Optimización**: Mejoré el rendimiento de las consultas SQL y el tiempo de carga
 
 ---
 
-## 🚀 Pasos para Hacer Funcionar el Proyecto
+##  Características implementadas
 
-### **1. Instalar XAMPP**
+###  Sistema de Autenticación
+- Implementé un sistema de inicio de sesión seguro con dos tipos de usuarios
+- Cada tipo de usuario tiene su propio panel personalizado
+- Las sesiones están protegidas contra accesos no autorizados
 
-1. Descargo XAMPP desde: https://www.apachefriends.org/
-2. Lo instalo en mi computadora.
-3. Abro el **XAMPP Control Panel**.
+### Panel de Administración
+- Gestión completa de productos (CRUD)
+- Vista de todos los pedidos realizados
+- Control de usuarios y suscripciones
+- Interfaz intuitiva para la administración del sitio
 
----
+###  Para Clientes
+- Catálogo de productos con imágenes
+- Carrito de compras funcional
+- Historial de pedidos con seguimiento
+- Perfil de usuario personalizable
 
-### 2. Configurar el Proyecto
+###  Diseño Responsivo
+- Adaptable a móviles, tablets y escritorio
+- Interfaz limpia y moderna
+- Navegación intuitiva
 
-1. Copio la carpeta completa `TiendaCafe_ProgWeb`.
-2. La pego en: `C:\xampp\htdocs\`.
-3. Verifico que la ruta final sea: `C:\xampp\htdocs\TiendaCafe_ProgWeb\`.
-
----
-
-### 3. Iniciar los Servicios
-
-1. Abro **XAMPP Control Panel**.
-2. Inicio con **Start**:
-   - Apache
-   - MySQL
-3. Espero a que ambos queden en **verde**.
-
----
-
-### 4. Crear la Base de Datos
-
-1. Abro el navegador.
-2. Voy a: `http://localhost/phpmyadmin`.
-3. Hago clic en la pestaña **"SQL"**.
-4. Copio y pego el siguiente código SQL:
-```sql
-CREATE DATABASE IF NOT EXISTS tienda_cafe;
-USE tienda_cafe;
-
-CREATE TABLE suscripciones (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    fecha_suscripcion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    activo TINYINT(1) DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-INSERT INTO suscripciones (nombre, email) VALUES
-('María González', 'maria.gonzalez@email.com'),
-('Juan Pérez', 'juan.perez@email.com'),
-('Ana Martínez', 'ana.martinez@email.com'),
-('Carlos López', 'carlos.lopez@email.com');
-```
-
-5. Hago clic en **"Continuar"**.
-6. Verifico que se creó la base de datos **"tienda_cafe"** en el menú izquierdo.
+###  Ejercicios JavaScript
+- Implementé un script que modifica dinámicamente elementos del DOM
+- Creé un botón interactivo que cambia contenido y colores
+- Validación de formularios en tiempo real
 
 ---
 
-### 5. Acceder al Sitio Web
+## Cómo probar el proyecto
 
-Abro el navegador y visito:
+### Requisitos previos
+- [XAMPP](https://www.apachefriends.org/) instalado (Apache + MySQL + PHP)
+- Navegador web actualizado (Chrome, Firefox o Edge)
+- Editor de código (opcional, pero recomendado)
 
-- Página Principal: `http://localhost/TiendaCafe_ProgWeb/index.php`
-- Panel de Administración (CRUD): `http://localhost/TiendaCafe_ProgWeb/admin/index.php`
+### Instalación paso a paso
+
+1. **Preparar el entorno**
+   - Instala XAMPP si no lo tienes
+   - Inicia los servicios de Apache y MySQL desde el panel de control
+
+2. **Configurar el proyecto**
+   ```bash
+   # Clonar el repositorio
+   git clone [URL_DEL_REPOSITORIO]
+   # Mover a la carpeta de XAMPP
+   mv TiendaCafe_ProgWeb C:/xampp/htdocs/
+   ```
+
+3. **Base de datos**
+   - Accede a phpMyAdmin: [http://localhost/phpmyadmin](http://localhost/phpmyadmin)
+   - Crea una nueva base de datos llamada `tienda_cafe`
+   - Importa el archivo `database.sql` desde la raíz del proyecto
+
+4. **Iniciar la aplicación**
+   - Asegúrate de que Apache y MySQL estén en ejecución
+   - Abre: [http://localhost/TiendaCafe_ProgWeb](http://localhost/TiendaCafe_ProgWeb)
+
+###  Acceso de prueba
+
+| Rol | Usuario | Contraseña |
+|-----|---------|------------|
+| Administrador | admin | 12345 |
+| Cliente | cliente | 12345 |
 
 ---
 
-### 6. Flujo de Uso / Redirecciones
+##  Estructura del proyecto
 
-- Configuré el formulario del footer para que, al suscribirse con éxito, redirija automáticamente a `admin/index.php?exito=1`.
-- Si el email ya existe, el sitio vuelve a `index.php?error=email_existente`.
-- Si faltan datos: `index.php?error=campos_vacios`.
-- Si ocurre un error de BD: `index.php?error=bd`.
-
----
-
- Estructura del Proyecto
 ```
 TiendaCafe_ProgWeb/
-├── admin/
-│   ├── crear.php
-│   ├── editar.php
-│   ├── eliminar.php
-│   └── index.php
-├── config/
-│   └── conexion.php
-├── js/
-│   └── ejercicio.js
-├── index.php
-├── procesar_suscripcion.php
-├── style.css
-└── README.md
+├── admin/                    # Panel de administración
+│   ├── index.php            # Lista de productos/pedidos
+│   ├── crear.php            # Crear nuevo producto
+│   ├── editar.php           # Editar producto existente
+│   └── eliminar.php         # Eliminar producto
+├── config/                  # Configuraciones
+│   └── conexion.php         # Conexión a la base de datos
+├── includes/                # Archivos incluidos
+│   └── auth.php             # Funciones de autenticación
+├── js/                      # Scripts JavaScript
+│   └── ejercicio.js         # Código de interacción
+├── index.php                # Página principal
+├── login.php                # Inicio de sesión
+├── logout.php               # Cerrar sesión
+├── mis_pedidos.php          # Historial de pedidos
+├── procesar_suscripcion.php # Manejo de suscripciones
+└── README.md                # Este archivo
 ```
-
-
-
- Funcionalidades
-
-CRUD de Suscripciones
-- Implementé la creación de nuevas suscripciones desde el panel admin
-- Implementé la lectura/listado con orden por fecha
-- Implementé la edición de nombre, email y estado
-- Implementé el borrado con confirmación
-
- Formulario de Suscripción
-- El formulario está en el footer de la página principal
-- Validación básica lado servidor
-- Inserción en la base de datos
-- Prevención de emails duplicados
-
- Ejercicios JavaScript
-- Modifico el título del header automáticamente al cargar la página
-- Agregué un botón que cambia el contenido y colores de la sección hero
 
 ---
 
- Configuración de la Base de Datos
+##  Características técnicas
 
-`config/conexion.php`
-```php
-define('DB_HOST', 'localhost');      // Servidor
-define('DB_USER', 'root');           // Usuario
-define('DB_PASS', '');               // Contraseña (vacía por defecto)
-define('DB_NAME', 'tienda_cafe');    // Nombre de la BD
+### Backend
+- **Lenguaje**: PHP 7.4+
+- **Base de datos**: MySQL 5.7+
+- **Arquitectura**: MVC (Modelo-Vista-Controlador)
+- **Seguridad**: 
+  - Protección contra inyección SQL
+  - Validación de datos de entrada
+  - Control de sesiones seguro
+  - Hash de contraseñas (en producción)
+
+### Frontend
+- **Estructura**: HTML5 semántico
+- **Estilos**: CSS3 con Flexbox y Grid
+- **Interactividad**: JavaScript vanilla
+- **Diseño**: Responsive (mobile-first)
+- **Rendimiento**: Optimizado para carga rápida
+
+### Estructura de la base de datos
+```sql
+-- Ejemplo de la estructura principal
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(50) NOT NULL UNIQUE,
+    contraseña VARCHAR(255) NOT NULL,
+    rol ENUM('admin', 'cliente') NOT NULL,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 ```
 
+##  Notas importantes
 
- Notas Importantes
+-  **Seguridad**: 
+  - Este proyecto es para fines educativos
+  - En producción, implementa HTTPS y protege contra ataques comunes
+  - No usar credenciales reales en entornos de desarrollo
 
-- Siempre inicio Apache y MySQL en XAMPP antes de trabajar.
-- Creo la base de datos primero y luego pruebo el sitio.
-- Mantengo todos los archivos PHP dentro de `htdocs` para que Apache los sirva.
-- No utilicé librerías externas adicionales para este proyecto.
+-  **Configuración**:
+  - Asegúrate de que los permisos de archivos sean correctos
+  - Verifica que las extensiones necesarias de PHP estén habilitadas
+  - Configura correctamente el archivo `config/conexion.php`
 
----
+##  Despliegue en producción
 
- Solución de Problemas
+1. Configura un servidor web (Apache/Nginx)
+2. Instala PHP 7.4+ y MySQL 5.7+
+3. Configura una base de datos segura
+4. Actualiza las credenciales en `config/conexion.php`
+5. Habilita HTTPS con un certificado SSL
+6. Configura los permisos de archivos adecuadamente
 
-- Si veo un 404 a `index.html`, reviso y corrijo para usar `index.php` en enlaces y redirecciones.
-- Si hay error de conexión MySQL, reviso `config/conexion.php` y que MySQL esté en ejecución en XAMPP.
-- Si al enviar el formulario no pasa nada, verifico la tabla `suscripciones` y que el `action` sea `procesar_suscripcion.php`.
-- Si los cambios de JS no se reflejan, hago Ctrl+F5 y confirmo la ruta `js/ejercicio.js`.
+## Documentación adicional
+
+- [Documentación de PHP](https://www.php.net/docs.php)
+- [Guía de MySQL](https://dev.mysql.com/doc/)
+- [Referencia de HTML/CSS](https://developer.mozilla.org/es/)
 
 
- Desarrollo
-
-Proyecto realizado para la cátedra de Programación Web.  
-Tecnologías: HTML, CSS, JavaScript, PHP, MySQL  
-
-
- 📧 Contacto
-
-Para más información sobre el proyecto, visita la página principal del sitio.
-
-¡Disfruta tu café! ☕

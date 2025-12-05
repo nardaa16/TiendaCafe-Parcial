@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,23 +12,7 @@
 </head>
 
 <body>
-  <header>
-    <div>
-      <h1>TIENDA DE CAFE</h1>
-    </div>
-
-    <nav>      <!-- menu de navegacion l a dif secciones-->
-      <ul>
-        <li><a href="https://tiendadecafe.com.ar/tienda/">NUESTRO CAFÉ </a></li>
-        <li><a href="#tutoriales">TUTORIALES</a></li>
-        <li><a href="#locales">LOCALES</a></li>
-        <li><a href="#menu"> NUESTRO MENÚ</a></li>
-        <li><a href="#trabajar">TRABAJÁ CON NOSOTROS</a></li>
-        <li><a href="#franquicias">FRANQUICIAS</a></li>
-        <li><a href="#contacto">CONTACTO</a></li>
-      </ul>
-    </nav>
-  </header>
+  <?php include 'header.php'; ?>
 
     <main> <!-- contenido principal-->
 

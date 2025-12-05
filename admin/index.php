@@ -1,6 +1,10 @@
 <?php
-
+session_start();
 require_once '../config/conexion.php';
+require_once '../includes/auth.php';
+
+// Verificar que el usuario sea administrador
+requireAdmin();
 
 // Obtener todas las suscripciones
 $sql = "SELECT * FROM suscripciones ORDER BY fecha_suscripcion DESC";
